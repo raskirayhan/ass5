@@ -25,6 +25,31 @@
       "key": "techToken",
       "value": "",
       "type": "string"
+    },
+    {
+      "key": "customerEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "technicianEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "localPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "",
+      "type": "string"
     }
   ],
   "item": [
@@ -64,7 +89,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"Password@123\",\n  \"phone\": \"+8801712345678\",\n  \"role\": \"CUSTOMER\"\n}"
+              "raw": "{\n  \"name\": \"Local Customer\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{localPassword}}\",\n  \"phone\": \"+0000000000\",\n  \"role\": \"CUSTOMER\"\n}"
             }
           },
           "response": []
@@ -101,7 +126,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Jane Tech\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"Password@123\",\n  \"phone\": \"+8801812345678\",\n  \"role\": \"TECHNICIAN\"\n}"
+              "raw": "{\n  \"name\": \"Local Technician\",\n  \"email\": \"{{technicianEmail}}\",\n  \"password\": \"{{localPassword}}\",\n  \"phone\": \"+0000000001\",\n  \"role\": \"TECHNICIAN\"\n}"
             }
           },
           "response": []
@@ -138,7 +163,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"Password@123\"\n}"
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{localPassword}}\"\n}"
             }
           },
           "response": []
@@ -175,7 +200,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"admin@fixitnow.com\",\n  \"password\": \"Admin@12345\"\n}"
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}"
             }
           },
           "response": []
@@ -212,7 +237,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"jane@example.com\",\n  \"password\": \"Password@123\"\n}"
+              "raw": "{\n  \"email\": \"{{technicianEmail}}\",\n  \"password\": \"{{localPassword}}\"\n}"
             }
           },
           "response": []

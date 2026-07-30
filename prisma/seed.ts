@@ -9,14 +9,20 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("Seeding database...");
 
-  const hashedPassword = await bcrypt.hash("Admin123@", 12);
+  const seedPassword = process.env.SEED_PASSWORD;
+  if (!seedPassword) {
+    throw new Error("SEED_PASSWORD must be set before running the seed script");
+  }
+
+  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@example.invalid";
+  const hashedPassword = await bcrypt.hash(seedPassword, 12);
 
   const admin = await prisma.user.upsert({
-    where: { email: "admin@fixitnow.com" },
+    where: { email: adminEmail },
     update: { password: hashedPassword },
     create: {
       name: "Admin User",
-      email: "admin@fixitnow.com",
+      email: adminEmail,
       password: hashedPassword,
       role: "ADMIN",
       phone: "+1234567890",
@@ -24,7 +30,7 @@ async function main() {
   });
   console.log("Admin created:", admin.email);
 
-  const customerPassword = await bcrypt.hash("Customer@123", 12);
+  const customerPassword = await bcrypt.hash(seedPassword, 12);
   const customer = await prisma.user.upsert({
     where: { email: "john@example.com" },
     update: {},
@@ -39,7 +45,7 @@ async function main() {
   });
   console.log("Customer created:", customer.email);
 
-  const technicianPassword = await bcrypt.hash("Tech@12345", 12);
+  const technicianPassword = await bcrypt.hash(seedPassword, 12);
   const techUser = await prisma.user.upsert({
     where: { email: "mike@example.com" },
     update: {},
